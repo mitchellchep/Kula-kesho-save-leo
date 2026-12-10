@@ -1,0 +1,553 @@
+{
+ "_meta": {
+  "matching": "Case-insensitive; match whole words/phrases; LONGEST keyword wins (e.g. 'school fees' beats 'fee'); if no match -> ask the user / Shilly.",
+  "provenance": "keywords_data = generic tokens extracted from transactions-synthetic.csv (precision>=0.8, df>=8) after removing tokens misleading in Kenya. keywords_manual = hand-authored Kenyan merchants/terms — NOT from the datasets; validate against real M-Pesa SMS text.",
+  "warning": "Do not train a categoriser on transactions-synthetic.csv: held-out accuracy 98% on its own US strings, but it mis-labels Kenyan strings (Naivas->Personal Care, KPLC->Subscription, Airtime->Travel)."
+ },
+ "categories": [
+  {
+   "id": "income",
+   "name": "Income",
+   "kind": "income",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Income"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Income"
+    }
+   ],
+   "keywords_data": [
+    "payroll",
+    "refund"
+   ],
+   "keywords_manual": [
+    "salary",
+    "mshahara",
+    "wages",
+    "bonus",
+    "dividend"
+   ]
+  },
+  {
+   "id": "rent_housing",
+   "name": "Rent & Housing",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Housing"
+    }
+   ],
+   "keywords_data": [
+    "hardware",
+    "mortgage"
+   ],
+   "keywords_manual": [
+    "rent",
+    "house rent",
+    "landlord",
+    "service charge"
+   ],
+   "note": "T20 'Bills' rows (property tax etc.) map here by merchant"
+  },
+  {
+   "id": "utilities",
+   "name": "Utilities",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Utilities"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Bills"
+    }
+   ],
+   "keywords_data": [
+    "fiber",
+    "municipal",
+    "power",
+    "water"
+   ],
+   "keywords_manual": [
+    "kplc",
+    "kplc token",
+    "kenya power",
+    "nairobi water",
+    "nairobi city water",
+    "water bill",
+    "electricity",
+    "zuku",
+    "faiba",
+    "home fibre",
+    "fibre",
+    "wifi",
+    "garbage collection"
+   ]
+  },
+  {
+   "id": "airtime_data",
+   "name": "Airtime & Data",
+   "kind": "expense",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [
+    "airtime",
+    "safaricom airtime",
+    "airtel airtime",
+    "buy airtime",
+    "data bundle",
+    "bundles",
+    "okoa jahazi"
+   ],
+   "note": "Not in any dataset; very common M-Pesa spend"
+  },
+  {
+   "id": "groceries",
+   "name": "Groceries",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Groceries"
+    }
+   ],
+   "keywords_data": [
+    "grocery"
+   ],
+   "keywords_manual": [
+    "naivas",
+    "quickmart",
+    "carrefour",
+    "chandarana",
+    "cleanshelf",
+    "supermarket",
+    "mama mboga",
+    "mboga",
+    "butchery",
+    "duka"
+   ]
+  },
+  {
+   "id": "eating_out",
+   "name": "Eating Out & Takeaway",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Restaurants"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Food"
+    }
+   ],
+   "keywords_data": [
+    "coffee",
+    "kebab",
+    "pizza"
+   ],
+   "keywords_manual": [
+    "kfc",
+    "java house",
+    "artcaffe",
+    "chicken inn",
+    "galitos",
+    "pizza inn",
+    "dominos",
+    "nyama choma",
+    "restaurant",
+    "cafe",
+    "glovo"
+   ],
+   "note": "Kesho micro-challenges (skip takeout coffee/soda) hook in here"
+  },
+  {
+   "id": "transport",
+   "name": "Transport",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Transportation"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Travel"
+    }
+   ],
+   "keywords_data": [
+    "parking"
+   ],
+   "keywords_manual": [
+    "uber",
+    "bolt",
+    "little cab",
+    "matatu",
+    "boda boda",
+    "boda",
+    "petrol",
+    "fuel",
+    "shell",
+    "totalenergies",
+    "total energies",
+    "rubis",
+    "vivo energy",
+    "fare"
+   ],
+   "note": "T20 'Travel' rows split by merchant: cabs/parking -> transport, flights -> travel"
+  },
+  {
+   "id": "travel",
+   "name": "Travel & Trips",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Travel"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Travel"
+    }
+   ],
+   "keywords_data": [
+    "airlines"
+   ],
+   "keywords_manual": [
+    "kenya airways",
+    "jambojet",
+    "safarilink",
+    "airbnb",
+    "booking.com",
+    "madaraka express",
+    "sgr",
+    "flight",
+    "lodge"
+   ],
+   "note": "Pairs with Chama trip-fund goals"
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Healthcare"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Health"
+    }
+   ],
+   "keywords_data": [
+    "cardiology",
+    "chiropractic",
+    "dental",
+    "dermatology",
+    "medicine",
+    "optometry",
+    "orthopedics",
+    "pediatrics",
+    "pharmacy",
+    "psychiatry",
+    "therapy"
+   ],
+   "keywords_manual": [
+    "hospital",
+    "clinic",
+    "chemist",
+    "aga khan",
+    "nairobi hospital",
+    "mater hospital",
+    "kenyatta national hospital",
+    "knh",
+    "laboratory",
+    "medical"
+   ]
+  },
+  {
+   "id": "insurance",
+   "name": "Insurance",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Insurance"
+    }
+   ],
+   "keywords_data": [
+    "insurance",
+    "premium"
+   ],
+   "keywords_manual": [
+    "nhif",
+    "sha",
+    "jubilee",
+    "britam",
+    "cic",
+    "aar",
+    "old mutual",
+    "madison"
+   ]
+  },
+  {
+   "id": "education",
+   "name": "Education",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Education"
+    }
+   ],
+   "keywords_data": [
+    "academy",
+    "college",
+    "learning",
+    "school",
+    "tuition"
+   ],
+   "keywords_manual": [
+    "school fees",
+    "helb",
+    "knec",
+    "exam fee"
+   ]
+  },
+  {
+   "id": "entertainment",
+   "name": "Entertainment",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Entertainment"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Entertainment"
+    }
+   ],
+   "keywords_data": [
+    "bowling",
+    "cinemas",
+    "games",
+    "museum",
+    "theatres"
+   ],
+   "keywords_manual": [
+    "cinema",
+    "century cinemax",
+    "concert"
+   ]
+  },
+  {
+   "id": "subscriptions",
+   "name": "Subscriptions",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Subscription"
+    }
+   ],
+   "keywords_data": [],
+   "keywords_manual": [
+    "dstv",
+    "gotv",
+    "startimes",
+    "showmax",
+    "netflix",
+    "spotify",
+    "youtube premium",
+    "apple music",
+    "google one",
+    "prime video"
+   ]
+  },
+  {
+   "id": "shopping",
+   "name": "Shopping",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Shopping"
+    },
+    {
+     "dataset": "Transaction_20Dataset",
+     "category": "Shopping"
+    }
+   ],
+   "keywords_data": [],
+   "keywords_manual": [
+    "amzn",
+    "amazon",
+    "jumia",
+    "kilimall",
+    "aliexpress"
+   ]
+  },
+  {
+   "id": "personal_care",
+   "name": "Personal Care & Fitness",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Personal Care"
+    }
+   ],
+   "keywords_data": [
+    "beauty",
+    "fitness",
+    "gym",
+    "massage",
+    "salon"
+   ],
+   "keywords_manual": [
+    "salon",
+    "barber",
+    "kinyozi",
+    "spa"
+   ]
+  },
+  {
+   "id": "fees",
+   "name": "Fees & Charges",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Fees"
+    }
+   ],
+   "keywords_data": [
+    "fee"
+   ],
+   "keywords_manual": [
+    "transaction cost",
+    "transaction charge",
+    "withdrawal charge",
+    "withdraw charge",
+    "excise duty",
+    "fuliza"
+   ],
+   "note": "'fuliza' = borrowing cost; consider a dedicated Fuliza/loans category"
+  },
+  {
+   "id": "transfers",
+   "name": "Transfers",
+   "kind": "expense",
+   "origin": "data+manual",
+   "source_categories": [
+    {
+     "dataset": "transactions-synthetic",
+     "category": "Transfer"
+    }
+   ],
+   "keywords_data": [],
+   "keywords_manual": [
+    "sent to",
+    "send money",
+    "bank transfer",
+    "pesalink"
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Harambee & Gifts",
+   "kind": "expense",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [
+    "harambee",
+    "michango",
+    "funeral",
+    "burial",
+    "wedding",
+    "tithe",
+    "sadaka",
+    "offering",
+    "church",
+    "fundraiser",
+    "kitty"
+   ],
+   "note": "Justified by KNBS data: ~53% of households gave cash support in the last 12 months"
+  },
+  {
+   "id": "betting",
+   "name": "Betting & Gaming",
+   "kind": "expense",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [
+    "sportpesa",
+    "betika",
+    "odibets",
+    "mozzart",
+    "betway",
+    "1xbet",
+    "betting"
+   ],
+   "note": "SUGGESTED — high-impulse spend; delete if unwanted"
+  },
+  {
+   "id": "savings_locked",
+   "name": "Locked Savings",
+   "kind": "internal",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [],
+   "note": "Subtracted in Safe-to-Spend; not an expense"
+  },
+  {
+   "id": "chama",
+   "name": "Chama Contribution",
+   "kind": "internal",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [
+    "chama",
+    "merry go round",
+    "table banking"
+   ]
+  },
+  {
+   "id": "roundup",
+   "name": "Round-up Savings",
+   "kind": "internal",
+   "origin": "app-native",
+   "source_categories": [],
+   "keywords_data": [],
+   "keywords_manual": [],
+   "note": "App-generated spare-change transfers"
+  }
+ ]
+}

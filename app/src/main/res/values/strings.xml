@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">kksl</string>
+    <!-- TODO(citation): Confirm catalogue entry on KeNADA (knbs.or.ke) before citing -->
+    <string name="knbs_citation">Kenya National Bureau of Statistics Household Survey 2015-16</string>
+</resources>
